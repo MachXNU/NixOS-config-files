@@ -79,6 +79,8 @@
     };
   };
 
+  stylix.targets.console.enable = false;
+
   programs.hyprland = {
     enable = !headless;
     # xwayland.enable = true;
