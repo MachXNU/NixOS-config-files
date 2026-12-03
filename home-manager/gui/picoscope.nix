@@ -2,7 +2,7 @@
 let
   picoscopeIcon = pkgs.fetchurl {
     url = "https://avatars.githubusercontent.com/picotech";
-    hash = "sha256-KufSAnI7GoXFt7PQk5C/JSYdyAuLkiktRbl+HNZwYMU=";
+    hash = "sha256-vbtfFqkWPYLw/sPgEuQ8cvsFtL/RRTb76IWzRvkr7ew=";
   };
 in
 {
