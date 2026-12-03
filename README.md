@@ -219,7 +219,7 @@ L /run/wrappers/bin/unix_chkpwd - - - - /usr/sbin/unix_chkpwd
 
 - If, like me, you want to disable auto-login at boot, we need install a
   greeter, which will start Hyprland properly. I'm going for `greetd` with
-  `tuigreet`
+  `tuigreet` (or rather noctalia greeter - see below)
 
 ```bash
 sudo apt install greetd tuigreet
@@ -246,6 +246,37 @@ sudo systemctl mask getty@tty1.service
 
 - Now, shutdown & reboot buttons in Noctalia should work, and Hyprlock should
   work fine too.
+- Since Noctalia 5.6.0, the PAM helper packaged in Home-Manager with non-NixOS
+  distributions does not work, so we must use the distribution Noctalia PAM
+  helper instead (see Noctalia FAQ).
+- Add the Noctalia repo for your distribution (instruction in the Noctalia wiki,
+  they vary per distro) and install `noctalia-greeter`.
+- Configure `greetd` to start `noctalia-greeter`, by editing
+  `/etc/greetd/config.toml`, and changing only this line:
+
+```toml
+command = "/usr/bin/noctalia-greeter-session"
+```
+
+- Create a configuration for launching Hyprland properly by creating
+  `/usr/local/share/wayland-sessions/hyprland.desktop` with contents:
+
+```toml
+[Desktop Entry]
+Name=Hyprland
+Type=Application
+Exec=sh -c 'lxpolkit & dbus-run-session start-hyprland'
+DesktopNames=Hyprland
+```
+
+- Enable `greetd`:
+
+```bash
+sudo systemctl enable --now greetd
+```
+
+- You may then configure the greeter's appearance to your liking in
+  `/var/lib/noctalia-greeter/greeter.toml`.
 - Set the user's shell to `zsh`:
 
 ```bash
