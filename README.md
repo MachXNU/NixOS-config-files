@@ -155,17 +155,18 @@ mkdir -p ~/.config/nix \
 
 - Run Home Manager from its flake, to install my config:
 
-- Run Home Manager from its flake, to install my config:
-
 ```bash
-nix run github:nix-community/home-manager -- switch --flake .#debian
+nix run github:nix-community/home-manager -- switch --flake .#ubuntu
 ```
+
+- Read carefully the log above, you will most likely have to run a command to
+  fix the GPU drivers, the HM log above will tell you what to do.
 
 - `home-manager` should now be installed locally. You can switch generations
   with:
 
 ```bash
-home-manager switch --flake .#debian
+home-manager switch --flake .#ubuntu
 ```
 
 - Install `nixGL` (if you don't do it now, the next step will prompt you to do

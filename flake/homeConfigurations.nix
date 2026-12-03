@@ -18,6 +18,7 @@ in
       hyprlandConfig = toString ../hosts/ubuntu-work/hyprland.lua;
       hyprlockLayout = import ../hosts/ubuntu-work/hyprlock-layout.nix;
       runsVMs = true;
+      needsGPUfix = true;
     };
 
     "macbookpro" = mkHome {

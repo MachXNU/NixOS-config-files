@@ -13,6 +13,7 @@
   hyprlandConfig ? null,
   hyprlockLayout ? null,
   runsVMs ? false,
+  needsGPUfix ? false,
 }:
 let
   pkgs = import nixpkgs {
@@ -41,6 +42,13 @@ inputs.home-manager.lib.homeManagerConfiguration {
     inputs.nvf.homeManagerModules.default
     inputs.stylix.homeModules.stylix
     ../home-manager/home.nix
+
+    {
+      targets.genericLinux = {
+        enable = needsGPUfix;
+        gpu.enable = needsGPUfix;
+      };
+    }
   ]
   ++ (if runsVMs then [ ../modules/home-manager/kvm.nix ] else [ ]);
 }
