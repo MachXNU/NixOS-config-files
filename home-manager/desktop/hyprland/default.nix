@@ -1,6 +1,8 @@
 { pkgs, hyprlandConfig, ... }:
 let
-  hostImport = if hyprlandConfig != null then "dofile(\"${toString hyprlandConfig}\")" else "";
+  #hostImport = if hyprlandConfig != null then "dofile(\"${toString hyprlandConfig}\")" else "";
+  hostImport =
+    if hyprlandConfig != null then "dofile(os.getenv(\"HOME\") .. \"/.config/hypr/host.lua\")" else "";
 
   generatedLua = pkgs.replaceVars ./init.lua {
     dbusCmd = "${pkgs.dbus}/bin/dbus-update-activation-environment";
@@ -24,6 +26,11 @@ in
     };
 
     extraConfig = builtins.readFile generatedLua;
+  };
+
+  home.file.".config/hypr/host.lua" = {
+    source = hyprlandConfig;
+    enable = hyprlandConfig != null;
   };
 
   imports = [

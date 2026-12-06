@@ -1,5 +1,6 @@
 local mod = "SUPER"
 
+
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")

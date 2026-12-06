@@ -56,7 +56,7 @@ nixpkgs.lib.nixosSystem {
           homeDirectory = "/home/${username}";
           isLinux = true;
           isWork = false;
-          hyprlandConfig = toString ../hosts/${hostName}/hyprland.lua;
+          hyprlandConfig = ../hosts/${hostName}/hyprland.lua;
           hyprlockLayout = import ../hosts/${hostName}/hyprlock-layout.nix;
         };
       };
