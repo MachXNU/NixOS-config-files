@@ -34,6 +34,13 @@ in
       "steam-unwrapped"
       "obsidian"
       "davinci-resolve"
+      "cuda_cudart"
+      "cuda_nvcc"
+      "libnvvm"
+      "cccl"
+      "cuda_crt"
+      "libcublas"
+      "cuda_nvrtc"
     ];
 
     nixpkgs.config.allowUnfreePackages = config.my.unfreePackages;

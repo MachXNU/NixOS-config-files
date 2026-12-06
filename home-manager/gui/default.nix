@@ -1,5 +1,6 @@
 {
   inputs,
+  osConfig,
   lib,
   pkgs,
   isWork,
@@ -46,5 +47,8 @@
     ]
     ++ lib.optionals (!isWork && !isLinux) [
       iina
+    ]
+    ++ lib.optionals (osConfig.my.ai.enable) [
+      alpaca
     ];
 }

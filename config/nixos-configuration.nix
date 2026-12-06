@@ -6,7 +6,6 @@
   pkgs,
   headless,
   username,
-  hostName,
   ...
 }:
 {
@@ -17,9 +16,10 @@
     ./common.nix
     ../modules/ssh.nix
     ../modules/networking.nix
+  ]
+  ++ lib.optionals (!headless) [
+    ./ai.nix # AI model serving (Ollama + LXC support)
   ];
-
-  my.networking.useSystemdNetwork = false;
 
   boot.loader.grub = {
     enable = false;

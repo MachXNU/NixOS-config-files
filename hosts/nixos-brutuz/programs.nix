@@ -11,12 +11,16 @@
     ../../modules/kvm.nix
     ../../modules/steam.nix
     ../../modules/tailscale.nix
+    ./ai.nix
   ];
 
   home-manager.users.${username} =
     { ... }:
     {
-      programs.noctalia.settings.location.address = "Delft, NL";
+      programs.noctalia.settings = {
+        location.address = "Delft, NL";
+        bar.default.reserve_space = false;
+      };
     };
 
   # For external monitor brightness control
@@ -41,4 +45,9 @@
       TAG+="uaccess", \
       TAG+="udev-acl"
   '';
+
+  # Enable AI features and model serving (see config/ai.nix for details)
+  my.ai.enable = true;
+
+  # Set up Ollama model storage in user home (default location)
 }
