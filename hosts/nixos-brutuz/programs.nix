@@ -5,6 +5,7 @@
     "i2c-dev"
   ];
   boot.kernelParams = [ "amd_iommu=on" ];
+  boot.initrd.compressor = "xz";
 
   imports = [
     ./nvidia.nix
