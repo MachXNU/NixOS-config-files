@@ -50,5 +50,6 @@
     ]
     ++ lib.optionals (osConfig.my.ai.enable) [
       alpaca
+      goose-desktop
     ];
 }

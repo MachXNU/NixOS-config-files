@@ -41,6 +41,7 @@ in
       "cuda_crt"
       "libcublas"
       "cuda_nvrtc"
+      "cuda_nvml_dev"
     ];
 
     nixpkgs.config.allowUnfreePackages = config.my.unfreePackages;

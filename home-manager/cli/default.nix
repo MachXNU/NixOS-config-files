@@ -1,4 +1,5 @@
 {
+  osConfig,
   lib,
   pkgs,
   isWork,
@@ -40,6 +41,9 @@
     ++ lib.optionals isWork [
       samba
       typst
+    ]
+    ++ lib.optionals osConfig.my.ai.enable [
+      goose-cli
     ];
 
   home.shellAliases = {
