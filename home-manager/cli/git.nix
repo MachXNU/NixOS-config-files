@@ -8,6 +8,7 @@ _: {
         name = "Jb";
         email = "42501418+MachXNU@users.noreply.github.com";
       };
+      core.autocrlf = "input";
     };
   };
 }
