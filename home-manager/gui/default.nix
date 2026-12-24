@@ -34,8 +34,8 @@
       beamerpresenter-mupdf
     ]
     ++ lib.optionals (!isWork) [
-      blender
-      inputs.concord.packages.${pkgs.system}.default
+      #blender
+      #inputs.concord.packages.${pkgs.system}.default
     ]
     ++ lib.optionals (!isWork && isLinux) [
       telegram-desktop
