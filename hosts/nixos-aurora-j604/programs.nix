@@ -1,4 +1,10 @@
-{ username, lib, ... }: {
+{
+  username,
+  lib,
+  config,
+  ...
+}:
+{
   # Swap modifier keys to mimic PC layout
 
   boot.kernelModules = [ "hid_apple" ];
@@ -16,4 +22,14 @@
         bar.notched.enabled = lib.mkForce true;
       };
     };
+
+  age.secrets.ProtonVPN_US_Arizona = {
+    file = ../../secrets/ProtonVPN_Aurora_J604_US-AZ-103.age;
+    mode = "0400";
+  };
+
+  networking.wg-quick.interfaces.Proton_US_AZ = {
+    configFile = config.age.secrets.ProtonVPN_US_Arizona.path;
+    autostart = true;
+  };
 }
