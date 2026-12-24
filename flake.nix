@@ -27,6 +27,7 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     default-browser.url = "github:szympajka/nix-browser";
     stylix = {
       url = "github:nix-community/stylix";

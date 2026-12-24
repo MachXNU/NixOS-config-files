@@ -9,6 +9,9 @@ let
     inherit inputs self;
     nixpkgs = inputs.nixpkgs;
   };
+  mkAuroraSystem = import ../lib/mkAuroraSystem.nix {
+    inherit inputs self;
+  };
 in
 {
   flake.nixosConfigurations = {
@@ -32,6 +35,9 @@ in
       system = "aarch64-linux";
       hostName = "nixos-m1pro";
       isAppleSilicon = true;
+    };
+    nixos-aurora-j604 = mkAuroraSystem {
+      hostName = "nixos-aurora-j604";
     };
   };
 }
