@@ -28,8 +28,18 @@
     mode = "0400";
   };
 
+  age.secrets.ProtonVPN_NL = {
+    file = ../../secrets/ProtonVPN_Aurora_J604_NL-814.age;
+    mode = "0400";
+  };
+
   networking.wg-quick.interfaces.Proton_US_AZ = {
     configFile = config.age.secrets.ProtonVPN_US_Arizona.path;
-    autostart = true;
+    autostart = false;
+  };
+
+  networking.wg-quick.interfaces.Proton_NL = {
+    configFile = config.age.secrets.ProtonVPN_NL.path;
+    autostart = false;
   };
 }

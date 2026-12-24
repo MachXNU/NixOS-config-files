@@ -21,4 +21,8 @@ in
     publicKeys = [ aurora-j604 ];
     armor = true;
   };
+  "ProtonVPN_Aurora_J604_NL-814.age" = {
+    publicKeys = [ aurora-j604 ];
+    armor = true;
+  };
 }
