@@ -16,7 +16,10 @@
       };
 
       bar = {
-        order = [ "default" ];
+        order = [
+          "default"
+          "notched"
+        ];
 
         default = {
           capsule_radius = 5;
@@ -59,6 +62,29 @@
               padding = 6.0;
             }
           ];
+        };
+
+        notched = {
+          start = [
+            "control-center"
+            "workspaces"
+          ];
+          center = [
+            "clock"
+            "spacer_notch"
+            "date"
+            "spacer_notifications"
+            "notifications"
+          ];
+          end = [
+            "network"
+            "bluetooth"
+            "battery"
+          ];
+          margin_ends = 0;
+          radius = 10;
+          concave_edge_corners = false;
+          enabled = false;
         };
       };
 
@@ -161,14 +187,24 @@
           show_value = false;
         };
 
+        spacer_notch = {
+          anchor = true;
+          length = 206;
+          type = "spacer";
+        };
+
+        spacer_notifications = {
+          length = 10;
+          type = "spacer";
+        };
+
         sysmon = {
           show_value = false;
         };
 
         workspaces = {
-          capsule = true;
-          capsule_opacity = 0.0;
-          capsule_radius = 20;
+          active_pill_size = 4.0;
+          pill_scale = 0.6;
           show_labels = false;
         };
       };
