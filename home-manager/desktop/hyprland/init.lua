@@ -329,3 +329,38 @@ hl.animation({
     speed = 7.0,
     bezier = "quick",
 })
+
+-- 3-finger workspace gesture
+hl.gesture({
+    fingers = 3,
+    direction = "horizontal",
+    scale = 1.0,
+    action = "workspace",
+})
+
+-- Gesture sensitivity
+hl.config({
+    gestures = {
+        workspace_swipe_distance = 210,
+        workspace_swipe_cancel_ratio = 0.2,
+        workspace_swipe_min_speed_to_force = 25,
+        workspace_swipe_direction_lock = true,
+    },
+})
+
+-- Apple-like spring
+hl.curve("macos", {
+    type = "spring",
+    mass = 1,
+    stiffness = 170,
+    damping = 26,
+})
+
+-- Workspace animation
+hl.animation({
+    leaf = "workspaces",
+    enabled = true,
+    speed = 8,
+    spring = "macos",
+    style = "slide",
+})
