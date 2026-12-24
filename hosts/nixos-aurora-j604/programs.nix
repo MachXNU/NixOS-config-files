@@ -33,13 +33,26 @@
     mode = "0400";
   };
 
-  networking.wg-quick.interfaces.Proton_US_AZ = {
-    configFile = config.age.secrets.ProtonVPN_US_Arizona.path;
-    autostart = false;
-  };
-
   networking.wg-quick.interfaces.Proton_NL = {
     configFile = config.age.secrets.ProtonVPN_NL.path;
     autostart = false;
+  };
+
+  age.secrets = {
+    proton-us-az = {
+      file = ../../secrets/ProtonVPN_Aurora_J604_US-AZ-103.age;
+      path = "/etc/NetworkManager/system-connections/proton-us-az.nmconnection";
+      mode = "0600";
+      owner = "root";
+      group = "root";
+    };
+
+    proton-nl = {
+      file = ../../secrets/ProtonVPN_Aurora_J604_NL-814.age;
+      path = "/etc/NetworkManager/system-connections/proton-nl.nmconnection";
+      mode = "0600";
+      owner = "root";
+      group = "root";
+    };
   };
 }

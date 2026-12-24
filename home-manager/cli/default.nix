@@ -1,5 +1,6 @@
 {
   osConfig,
+  inputs,
   lib,
   pkgs,
   isWork,
@@ -33,6 +34,7 @@
       usbutils
       restic
       fzf
+      inputs.agenix.packages.${pkgs.system}.default
     ]
     ++ lib.optionals isLinux [
       efibootmgr
