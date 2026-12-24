@@ -45,14 +45,11 @@ pkgs.lib.nixosSystem {
     # Aurora Touch ID / Secure Enclave
     (aurora.outPath + "/modules/sep.nix")
 
-    # Your existing NixOS configuration
     ../config/nixos-configuration.nix
 
-    # Host configuration
     ../hosts/${hostName}/machine.nix
     ../hosts/${hostName}/programs.nix
 
-    # Existing integrations
     inputs.agenix.nixosModules.default
     inputs.stylix.nixosModules.default
     inputs.home-manager.nixosModules.home-manager
@@ -96,7 +93,6 @@ pkgs.lib.nixosSystem {
       };
     }
 
-    # Nix registry
     {
       nix.registry.nixpkgs.flake = pkgs.lib.mkDefault pkgs;
     }
