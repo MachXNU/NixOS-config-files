@@ -16,6 +16,9 @@
   ]
   ++ lib.optionals isWork [
     ./picoscope.nix
+  ]
+  ++ lib.optionals isLinux [
+    ./luciole.nix
   ];
 
   home.packages =
