@@ -8,6 +8,7 @@
       browser = {
         view_mode = "grid";
         show_hidden = false;
+        grid_icon_size = 64;
       };
     };
   };
