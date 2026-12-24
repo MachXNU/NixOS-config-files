@@ -19,7 +19,7 @@
 
   config = {
     # Enable AI by default on non-headless systems
-    my.ai.enable = !headless;
+    my.ai.enable = false;
 
     # AI configuration
 
