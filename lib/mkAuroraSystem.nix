@@ -35,6 +35,16 @@ pkgs.lib.nixosSystem {
     # Aurora Apple Silicon hardware, using Aurora's pinned packages
     aurora.nixosModules.hardware
 
+    # Aurora packages (including patched fprintd)
+    {
+      nixpkgs.overlays = [
+        aurora.overlays.default
+      ];
+    }
+
+    # Aurora Touch ID / Secure Enclave
+    (aurora.outPath + "/modules/sep.nix")
+
     # Your existing NixOS configuration
     ../config/nixos-configuration.nix
 

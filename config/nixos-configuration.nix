@@ -35,8 +35,11 @@
   # Configure network connections interactively with nmcli or nmtui.
   hardware.bluetooth.enable = true;
 
-  services.power-profiles-daemon.enable = true;
-  services.upower.enable = true;
+  services = {
+    power-profiles-daemon.enable = true;
+    upower.enable = true;
+    gvfs.enable = true;
+  };
 
   networking.firewall.checkReversePath = false;
 
