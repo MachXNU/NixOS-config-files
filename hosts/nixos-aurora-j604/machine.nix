@@ -1,4 +1,4 @@
-{
+{ lib, ... }: {
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-uuid/d88beba4-826d-5e1e-bba8-b632ccfa92c4";
@@ -38,4 +38,7 @@
       ];
     };
   };
+
+  boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
+  boot.loader.efi.efiSysMountPoint = "/boot/efi";
 }

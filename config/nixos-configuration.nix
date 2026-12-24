@@ -16,6 +16,7 @@
     ./common.nix
     ../modules/ssh.nix
     ../modules/networking.nix
+    ../modules/noctalia-greeter.nix
   ]
   ++ lib.optionals (!headless) [
     ./ai.nix # AI model serving (Ollama + LXC support)
@@ -64,23 +65,7 @@
     "nvidia-kernel-modules"
   ];
 
-  services.getty.autologinUser = username;
-
-  services.greetd = {
-    enable = !headless;
-    settings = {
-      default_session = {
-        command = "start-hyprland";
-        user = username;
-      };
-
-      # optional: skip the greeter entirely
-      initial_session = {
-        command = "start-hyprland";
-        user = username;
-      };
-    };
-  };
+  #services.getty.autologinUser = username;
 
   stylix.targets.console.enable = false;
 
