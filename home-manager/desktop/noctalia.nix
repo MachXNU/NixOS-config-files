@@ -66,7 +66,9 @@
 
         notched = {
           start = [
+            "spacer_left"
             "control-center"
+            "spacer_cc_logo"
             "workspaces"
           ];
           center = [
@@ -170,6 +172,12 @@
           vertical_format = "{:%H\\n%M}";
         };
 
+        control-center = {
+          custom_image = ./.NixOS.svg;
+          custom_image_colorize = true;
+          scale = 1.1;
+        };
+
         cpu = {
           show_value = false;
           stat = "cpu_temp";
@@ -186,6 +194,16 @@
 
         ram = {
           show_value = false;
+        };
+
+        spacer_cc_logo = {
+          length = 12;
+          type = "spacer";
+        };
+
+        spacer_left = {
+          length = 2;
+          type = "spacer";
         };
 
         spacer_notch = {
