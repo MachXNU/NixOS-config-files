@@ -8,6 +8,7 @@
   # Swap modifier keys to mimic PC layout
 
   boot.kernelModules = [ "hid_apple" ];
+  boot.kernelParams = [ "mem_sleep_default=deep" ];
 
   boot.extraModprobeConfig = ''
     options hid_apple swap_fn_leftctrl=1
