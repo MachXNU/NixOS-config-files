@@ -126,6 +126,11 @@
     "flakes"
   ];
 
+  # Fixes Telegram light/dark mode, for example
+  environment.variables = {
+    QT_QPA_PLATFORMTHEME = lib.mkForce "xdgdesktopportal";
+  };
+
   services.gnome.gnome-keyring.enable = true;
 
   security.polkit.enable = true;
