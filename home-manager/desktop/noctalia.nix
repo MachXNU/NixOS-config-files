@@ -79,6 +79,8 @@
             "notifications"
           ];
           end = [
+            "privacy"
+            "spacer_privacy"
             "network"
             "bluetooth"
             "battery"
@@ -192,6 +194,11 @@
           vpn_status = "both";
         };
 
+        privacy = {
+          hide_inactive = true;
+          icon_spacing = 6;
+        };
+
         ram = {
           show_value = false;
         };
@@ -214,6 +221,11 @@
 
         spacer_notifications = {
           length = 10;
+          type = "spacer";
+        };
+
+        spacer_privacy = {
+          length = 7;
           type = "spacer";
         };
 
