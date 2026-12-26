@@ -19,6 +19,9 @@
   ]
   ++ lib.optionals isLinux [
     ./luciole.nix
+  ]
+  ++ lib.optionals (!isWork) [
+    ./concord.nix
   ];
 
   home.packages =
@@ -44,6 +47,7 @@
       telegram-desktop
       haruna
       ffmpeg
+      tor-browser
     ]
     ++ lib.optionals (!isWork && isLinux && !isAppleSilicon) [
       davinci-resolve
